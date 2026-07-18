@@ -1,0 +1,33 @@
+appId: com.word.ai
+productName: Word AI
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.*'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml}'
+  - '!{dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{tailwind.config.js,postcss.config.js}'
+  - '!{vitest.config.ts,playwright.config.ts}'
+  - '!**/{tests,e2e,.github}/**'
+asarUnpack:
+  - resources/**
+win:
+  target:
+    - nsis
+mac:
+  target:
+    - dmg
+  entitlementsInherit: build/entitlements.mac.plist
+  hardenedRuntime: true
+  gatekeeperAssess: false
+linux:
+  target:
+    - AppImage
+publish:
+  provider: github
+  owner: YOUR_GITHUB_USERNAME
+  repo: word
+npmRebuild: false
